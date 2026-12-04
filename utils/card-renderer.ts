@@ -2835,7 +2835,1467 @@ h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-.025em}
   `;
 }
 
+function renderIdentityFlagshipBody(card: ResolvedCustomerCard, options: { isPreview?: boolean } = {}): string {
+  const isPreview = options.isPreview;
+  const displayName = hasText(card.company) ? card.company!.trim() : "Ambros Studio";
+  const heroIntro = hasText(card.description) ? card.description!.trim() : "Websites, Meta ads and digital identities for brands that want to be remembered.";
+
+  const phoneDisplay = hasText(card.phone) ? card.phone!.trim() : "+91 91577 78915";
+  const rawTelDigits = cleanDigits(phoneDisplay) || "919157778915";
+  const telHref = `tel:+${rawTelDigits}`;
+
+  let waDigits = cleanDigits(card.whatsapp || card.phone || "919157778915");
+  if (waDigits.length === 10) waDigits = `91${waDigits}`;
+  const waMessage = "Hi Ambros Studio! I’d like to know more about your services.";
+  const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(waMessage)}`;
+
+  const emailVal = hasText(card.email) ? card.email!.trim() : "ambrosstudioltd@gmail.com";
+  const emailHref = `mailto:${emailVal}`;
+
+  const websiteUrl = formatLinkDestination("website", card.website || "") || "https://ambrosstudio.com";
+  const websiteLabel = cleanDisplayUrl(websiteUrl) || "ambrosstudio.com";
+
+  const rawAddress = hasText(card.address) ? card.address!.trim() : "VIP Gallaria, Althan,\nSurat, Gujarat 395017";
+  const addressHtml = escapeHtml(rawAddress).replace(/\r?\n/g, "<br>");
+  const addressSingleLine = rawAddress.replace(/\r?\n/g, ", ").replace(/\s+/g, " ").replace(/,+\s*,+/g, ",").trim();
+
+  const customLinks = (card.customSettings && Array.isArray(card.customSettings.links)) ? card.customSettings.links : [];
+  const findCustomLink = (typeKey: string, fallback: string) => {
+    const match = customLinks.find((l: any) => l && l.enabled !== false && (l.type || "").toLowerCase() === typeKey && hasText(l.value));
+    return (match && formatLinkDestination(typeKey, match.value)) || fallback;
+  };
+  const igUrl = (hasText(card.socialInstagram) && formatLinkDestination("instagram", card.socialInstagram!)) || findCustomLink("instagram", "https://www.instagram.com/ambros.studio");
+  const xUrl = findCustomLink("twitter", findCustomLink("x", "https://x.com/ambrosstudio"));
+  const fbUrl = findCustomLink("facebook", "https://www.facebook.com/share/p/1HrAAE5Yjf/");
+
+  const vcardConfig = {
+    fn: displayName,
+    org: displayName,
+    tel: `+${rawTelDigits}`,
+    email: emailVal,
+    website: websiteUrl,
+    profileUrl: "https://ambrosstudio.com/c/identity",
+    instagram: igUrl,
+    address: addressSingleLine,
+    note: "Crafted with Purpose",
+    waPhone: waDigits
+  };
+
+  return `
+  <style>
+.theme-identity-v2 {
+  color-scheme: light;
+  --idv2-ink: #0a0a0a;
+  --idv2-green: #0e7c55;
+  --idv2-lime: #2fbf86;
+  --idv2-gold: #f2b632;
+  --idv2-grey: #6b6b68;
+  --idv2-border: #e6e6e1;
+  --idv2-border-dark: #2b2b2a;
+  --idv2-head: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --idv2-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --idv2-ease: cubic-bezier(.2, .7, .2, 1);
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body.theme-identity-v2 {
+  margin: 0;
+  background: #ffffff;
+  color: var(--idv2-ink);
+  font-family: var(--idv2-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.idv2-shell, .idv2-shell *, .idv2-shell *::before, .idv2-shell *::after {
+  box-sizing: border-box;
+}
+.idv2-shell {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--idv2-ink);
+  position: relative;
+  overflow-x: clip;
+}
+.idv2-shell a {
+  color: inherit;
+  text-decoration: none;
+}
+.idv2-wrap {
+  width: 100%;
+  padding: 0 26px;
+}
+.idv2-shell h1,
+.idv2-shell h2,
+.idv2-shell h3 {
+  font-family: var(--idv2-head);
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.idv2-lbl {
+  font: 700 13px/1.2 var(--idv2-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--idv2-green);
+}
+.idv2-lbl.is-gold {
+  color: var(--idv2-gold);
+}
+.idv2-h2 {
+  font: 800 clamp(30px, 8vw, 34.4px)/1.02 var(--idv2-head);
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+.idv2-h2 b {
+  color: var(--idv2-green);
+  font-weight: inherit;
+}
+.is-dark .idv2-h2 b {
+  color: var(--idv2-lime);
+}
+
+/* Scroll reveal (respects reduced motion) */
+:where(.js) :where(.idv2-rv) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+:where(.js) :where(.idv2-rv.is-in) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero */
+.idv2-hero {
+  position: relative;
+  padding: 34px 0 64px;
+}
+.idv2-glow {
+  position: absolute;
+  right: -95px;
+  top: -45px;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 191, 134, 0.22) 0%, rgba(14, 124, 85, 0.08) 46%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+.idv2-hero .idv2-wrap {
+  position: relative;
+  z-index: 1;
+}
+.idv2-logo {
+  display: block;
+  width: 220px;
+  max-width: 65%;
+  height: auto;
+  margin: 0;
+  mix-blend-mode: multiply;
+}
+.idv2-hero h1 {
+  margin-top: 40px;
+  font: 800 clamp(42px, 12.6vw, 54.2px)/0.98 var(--idv2-head);
+  text-transform: uppercase;
+  color: var(--idv2-ink);
+}
+.idv2-ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.idv2-ln > span {
+  display: block;
+}
+.idv2-ln.is-g > span {
+  color: var(--idv2-green);
+}
+.idv2-intro {
+  margin: 22px 0 28px;
+  color: var(--idv2-grey);
+  font-size: 17.5px;
+  line-height: 1.5;
+  max-width: 356px;
+}
+.idv2-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.idv2-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font: 600 15px/1.2 var(--idv2-body);
+  border: 2px solid var(--idv2-ink);
+  background: #ffffff;
+  color: var(--idv2-ink);
+  cursor: pointer;
+  user-select: none;
+}
+.idv2-btn.is-pri {
+  background: var(--idv2-ink);
+  color: #ffffff;
+}
+.idv2-btn:focus-visible {
+  outline: 2px solid var(--idv2-green);
+  outline-offset: 2px;
+}
+
+/* Tilted Marquee Band */
+.idv2-tick-clip {
+  overflow: hidden;
+  padding: 20px 0;
+  margin: -18px 0 -42px;
+  position: relative;
+  z-index: 4;
+}
+.idv2-tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--idv2-green);
+  color: #ffffff;
+  transform: rotate(-2deg);
+  margin: 0 -24px;
+  padding: 16px 0;
+  overflow: hidden;
+}
+.idv2-tick::before,
+.idv2-tick::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: 2;
+  pointer-events: none;
+}
+.idv2-tick::before {
+  left: 24px;
+  background: linear-gradient(90deg, var(--idv2-green) 20%, rgba(14, 124, 85, 0) 100%);
+}
+.idv2-tick::after {
+  right: 24px;
+  background: linear-gradient(270deg, var(--idv2-green) 20%, rgba(14, 124, 85, 0) 100%);
+}
+.idv2-tick-track {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  will-change: transform;
+}
+.idv2-tick-group {
+  display: inline-flex;
+  align-items: baseline;
+  flex-shrink: 0;
+  font: 800 15px/1 var(--idv2-head);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.idv2-tick-group span.sep {
+  margin: 0 18px;
+  opacity: 0.65;
+  line-height: 1;
+}
+
+/* Dark Slanted Smart Networking Section */
+.idv2-blk {
+  position: relative;
+  z-index: 2;
+}
+.idv2-blk.is-dark {
+  background: var(--idv2-ink);
+  color: #ffffff;
+}
+.idv2-nfc {
+  clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%);
+  padding: 84px 0 68px;
+}
+.idv2-nfc-desc {
+  color: #a8a8a4;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 16px 0 0;
+}
+.idv2-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.idv2-two > div {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--idv2-border-dark);
+  border-radius: 16px;
+  padding: 16px;
+}
+.idv2-two b {
+  display: block;
+  color: #ffffff;
+  font: 700 14px/1.25 var(--idv2-head);
+  margin-bottom: 6px;
+}
+.idv2-two span {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #a8a8a4;
+}
+
+/* 3D Interactive NFC Flip Card */
+.idv2-card-stage {
+  perspective: 1200px;
+  width: 100%;
+  max-width: 340px;
+  margin: 34px auto 0;
+}
+.idv2-card-btn {
+  display: block;
+  width: 100%;
+  aspect-ratio: 978 / 540;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.idv2-card-btn:focus-visible {
+  outline: 2px solid var(--idv2-gold);
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+.idv2-card-float {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.idv2-card-tilt {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out;
+}
+.idv2-card-flipper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.idv2-card-flipper.is-card-flipped {
+  transform: rotateY(180deg);
+}
+.idv2-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.idv2-card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.idv2-card-face.is-back {
+  transform: rotateY(180deg);
+}
+
+/* Services Section (Light White Background + Outlined Cards) */
+.idv2-services {
+  background: #ffffff;
+  color: var(--idv2-ink);
+  padding: 72px 0 36px;
+}
+.idv2-services .idv2-h2 {
+  margin-top: 0;
+}
+.idv2-sv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+}
+.idv2-sv {
+  display: block;
+  background: #ffffff;
+  color: var(--idv2-ink);
+  border: 2px solid var(--idv2-ink);
+  border-radius: 19px;
+  padding: 22px 24px;
+  transition: transform 0.28s var(--idv2-ease), translate 0.28s var(--idv2-ease), background-color 0.28s var(--idv2-ease), color 0.28s var(--idv2-ease);
+}
+.idv2-sv h3 {
+  font: 700 20.5px/1.2 var(--idv2-head);
+  color: inherit;
+}
+.idv2-sv p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--idv2-grey);
+  transition: color 0.28s var(--idv2-ease);
+}
+.idv2-sv:hover,
+.idv2-sv:focus-visible {
+  translate: 0 -4px;
+  background: var(--idv2-ink);
+  color: #ffffff;
+}
+.idv2-sv:hover p,
+.idv2-sv:focus-visible p {
+  color: #cfcfc9;
+}
+.idv2-sv:focus-visible {
+  outline: 2px solid var(--idv2-green);
+  outline-offset: 2px;
+}
+
+/* Process Timeline Section */
+.idv2-proc {
+  background: #ffffff;
+  color: var(--idv2-ink);
+  padding: 50px 0 72px;
+}
+.idv2-steps {
+  position: relative;
+  margin-top: 32px;
+}
+.idv2-track {
+  position: absolute;
+  left: 17px;
+  top: 20px;
+  bottom: 42px;
+  width: 2px;
+  background: var(--idv2-border);
+}
+.idv2-track i {
+  display: block;
+  width: 100%;
+  height: 0;
+  background: var(--idv2-green);
+}
+.idv2-st {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  padding-bottom: 30px;
+}
+.idv2-st:last-child {
+  padding-bottom: 0;
+}
+.idv2-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--idv2-border);
+  color: var(--idv2-ink);
+  display: grid;
+  place-items: center;
+  font: 800 14px/1 var(--idv2-head);
+  position: relative;
+  z-index: 1;
+  transition: background-color 0.4s var(--idv2-ease), border-color 0.4s var(--idv2-ease), color 0.4s var(--idv2-ease);
+}
+.idv2-st.is-in .idv2-dot {
+  background: var(--idv2-green);
+  border-color: var(--idv2-green);
+  color: #ffffff;
+}
+.idv2-st h3 {
+  font: 700 20.5px/1.25 var(--idv2-head);
+  color: var(--idv2-ink);
+  margin-top: 4px;
+}
+.idv2-st p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.48;
+  color: var(--idv2-grey);
+}
+
+/* Final Black Slanted Footer/CTA Section */
+.idv2-cta {
+  clip-path: polygon(0 50px, 100% 0, 100% 100%, 0 100%);
+  padding: 94px 0 calc(114px + env(safe-area-inset-bottom, 0px));
+}
+.idv2-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--idv2-green);
+  color: #ffffff;
+  font: 600 15px/1.2 var(--idv2-body);
+  cursor: pointer;
+}
+.idv2-cta-btn:focus-visible {
+  outline: 2px solid var(--idv2-lime);
+  outline-offset: 2px;
+}
+.idv2-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+.idv2-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--idv2-border-dark);
+  background: rgba(255, 255, 255, 0.02);
+}
+.idv2-info-card span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #8b8b88;
+}
+.idv2-info-card b {
+  font: 700 15px/1.4 var(--idv2-body);
+  color: #ffffff;
+}
+a.idv2-info-card:hover b {
+  color: var(--idv2-lime);
+}
+.idv2-soc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.idv2-soc a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  font: 600 14px/1 var(--idv2-body);
+  color: #ffffff;
+}
+.idv2-soc a:hover,
+.idv2-soc a:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--idv2-ink);
+}
+.idv2-foot {
+  margin-top: 34px;
+  font-size: 13px;
+  color: #6f6f6c;
+}
+
+/* Floating Bottom Pill Dock */
+.idv2-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(398px, calc(100% - 28px));
+  z-index: 25;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--idv2-border);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+}
+.idv2-dock a,
+.idv2-dock button {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 10px 6px;
+  border-radius: 13px;
+  font: 600 13px/1 var(--idv2-body);
+  background: transparent;
+  border: 0;
+  color: var(--idv2-ink);
+  cursor: pointer;
+}
+.idv2-dock .is-go {
+  background: var(--idv2-green);
+  color: #ffffff;
+}
+
+/* Toast */
+.idv2-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  background: var(--idv2-ink);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.idv2-toast.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Book a Demo Modal */
+.idv2-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 10, 10, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.idv2-ov.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.idv2-sheet {
+  width: 100%;
+  max-width: 430px;
+  max-height: 92%;
+  overflow: auto;
+  background: #ffffff;
+  border-radius: 26px 26px 0 0;
+  padding: 12px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%);
+}
+.idv2-ov.is-open .idv2-sheet {
+  transform: none;
+}
+.idv2-grab {
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--idv2-border);
+  margin: 0 auto 14px;
+}
+.idv2-sh-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.idv2-bars {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  margin-right: 16px;
+}
+.idv2-bars i {
+  height: 3px;
+  flex: 1;
+  background: var(--idv2-border);
+  border-radius: 3px;
+}
+.idv2-bars i.on {
+  background: var(--idv2-green);
+}
+.idv2-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--idv2-border);
+  background: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  color: var(--idv2-ink);
+}
+.idv2-stp[hidden] {
+  display: none;
+}
+.idv2-stp .kk {
+  margin-top: 20px;
+  font: 600 11px var(--idv2-body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--idv2-green);
+}
+.idv2-stp h3 {
+  font: 800 26px/1.05 var(--idv2-head);
+  text-transform: uppercase;
+  margin: 6px 0 4px;
+}
+.idv2-stp .sub {
+  font-size: 13.5px;
+  color: var(--idv2-grey);
+  margin: 0 0 20px;
+}
+.idv2-fld {
+  margin-bottom: 16px;
+}
+.idv2-fld label,
+.idv2-fld .q {
+  display: block;
+  font: 600 12.5px var(--idv2-body);
+  margin-bottom: 7px;
+}
+.idv2-fld label small,
+.idv2-fld .q small {
+  color: var(--idv2-grey);
+  font-weight: 400;
+}
+.idv2-fld input,
+.idv2-fld select,
+.idv2-fld textarea {
+  width: 100%;
+  font: 400 16px var(--idv2-body);
+  padding: 14px;
+  border: 1.5px solid var(--idv2-border);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--idv2-ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 50px;
+}
+.idv2-fld select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230a0a0a' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+.idv2-fld textarea {
+  resize: none;
+  min-height: 84px;
+}
+.idv2-fld input:focus,
+.idv2-fld select:focus,
+.idv2-fld textarea:focus {
+  border-color: var(--idv2-green);
+  box-shadow: 0 0 0 3px rgba(14, 124, 85, 0.14);
+}
+.idv2-msg {
+  display: none;
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.idv2-fld.err input,
+.idv2-fld.err select,
+.idv2-fld.err textarea,
+.idv2-fld.err .idv2-chip {
+  border-color: #d32f2f;
+}
+.idv2-fld.err .idv2-msg {
+  display: block;
+}
+.idv2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.idv2-chip {
+  padding: 11px 14px;
+  border-radius: 99px;
+  border: 1.5px solid var(--idv2-border);
+  background: #ffffff;
+  font: 600 13px var(--idv2-body);
+  cursor: pointer;
+  color: var(--idv2-ink);
+}
+.idv2-chip.on {
+  background: var(--idv2-green);
+  border-color: var(--idv2-green);
+  color: #ffffff;
+}
+.idv2-nav2 {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.idv2-nav2 .idv2-btn {
+  flex: 1;
+  padding: 14px 16px;
+}
+.idv2-nav2 .back {
+  flex: 0 0 34%;
+}
+.idv2-btn.is-grn {
+  background: var(--idv2-green);
+  border-color: var(--idv2-green);
+  color: #ffffff;
+}
+.idv2-sum {
+  border: 1px solid var(--idv2-border);
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+.idv2-sum div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--idv2-border);
+  font-size: 13.5px;
+}
+.idv2-sum div:last-child {
+  border: 0;
+}
+.idv2-sum span {
+  color: var(--idv2-grey);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding-top: 3px;
+  flex: none;
+}
+.idv2-sum b {
+  font-weight: 500;
+  text-align: right;
+}
+.idv2-alt {
+  display: block;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--idv2-grey);
+  margin-top: 14px;
+}
+.idv2-alt a {
+  color: var(--idv2-green);
+  font-weight: 600;
+}
+
+/* Animations gated on prefers-reduced-motion: no-preference */
+@keyframes idv2-rise {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+@keyframes idv2-fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes idv2-glow-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-24px, 32px) scale(1.12); }
+}
+@keyframes idv2-marquee {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes idv2-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .idv2-glow {
+    animation: idv2-glow-drift 9s ease-in-out infinite alternate;
+  }
+  .idv2-ln > span {
+    animation: idv2-rise 0.85s var(--idv2-ease) both;
+  }
+  .idv2-ln:nth-child(1) > span { animation-delay: 0.12s; }
+  .idv2-ln:nth-child(2) > span { animation-delay: 0.24s; }
+  .idv2-ln:nth-child(3) > span { animation-delay: 0.36s; }
+  .idv2-intro {
+    animation: idv2-fade 0.8s 0.52s var(--idv2-ease) both;
+  }
+  .idv2-acts {
+    animation: idv2-fade 0.8s 0.66s var(--idv2-ease) both;
+  }
+  .idv2-tick-track {
+    animation: idv2-marquee 24s linear infinite;
+  }
+  :where(.js) :where(.idv2-rv) {
+    transition: opacity 0.75s var(--idv2-ease), transform 0.75s var(--idv2-ease);
+  }
+  .idv2-card-float {
+    animation: idv2-float 5s ease-in-out infinite;
+  }
+  .idv2-btn,
+  .idv2-cta-btn,
+  .idv2-soc a,
+  .idv2-dock a,
+  .idv2-dock button {
+    transition: transform 0.25s var(--idv2-ease), background-color 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .idv2-btn:hover,
+  .idv2-cta-btn:hover,
+  .idv2-soc a:hover {
+    translate: 0 -2px;
+  }
+  .idv2-btn:active,
+  .idv2-cta-btn:active,
+  .idv2-dock a:active,
+  .idv2-dock button:active {
+    transform: scale(0.97);
+  }
+  .idv2-ov {
+    transition: opacity 0.3s;
+  }
+  .idv2-sheet {
+    transition: transform 0.45s var(--idv2-ease);
+  }
+  .idv2-stp {
+    animation: idv2-fade 0.45s var(--idv2-ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idv2-shell *,
+  .idv2-shell *::before,
+  .idv2-shell *::after,
+  .idv2-ov,
+  .idv2-sheet,
+  .idv2-dock,
+  .idv2-toast {
+    animation: none;
+    transition: none;
+  }
+  :where(.js) :where(.idv2-rv) {
+    opacity: 1;
+    transform: none;
+  }
+  .idv2-sv:hover, .idv2-sv:focus-visible { translate: none; }
+}
+
+@media (min-width: 600px) {
+  body.theme-identity-v2 {
+    background: #f5f5f2;
+  }
+  .idv2-shell {
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+  }
+}
+
+@media print {
+  .idv2-dock,
+  .idv2-toast,
+  .idv2-ov {
+    display: none !important;
+  }
+}
+  </style>
+
+  ${isPreview ? `
+    <div style="background: #0f172a; color: #f8fafc; font-size: 11.5px; font-weight: 700; text-align: center; padding: 8px 14px; border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 1000;">
+      ADMIN PREVIEW &bull; Identity &mdash; Ambros Flagship (${card.is_active !== false ? '<span style="color: #34d399;">Active</span>' : '<span style="color: #fbbf24;">Inactive</span>'})
+    </div>
+  ` : ""}
+
+<header class="idv2-hero">
+  <div class="idv2-glow" aria-hidden="true"></div>
+  <div class="idv2-wrap">
+    <img class="idv2-logo" alt="Ambros — Crafted with Purpose" src="/assets/ambros-crafted-hero.jpg" width="1000" height="282">
+    <h1><span class="idv2-ln"><span>Built to</span></span><span class="idv2-ln is-g"><span>stand out</span></span><span class="idv2-ln"><span>online.</span></span></h1>
+    <p class="idv2-intro">${escapeHtml(heroIntro)}</p>
+    <div class="idv2-acts">
+      <a class="idv2-btn is-pri" href="${escapeHtml(telHref)}">Call</a>
+      <a class="idv2-btn" href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="idv2-btn" href="${escapeHtml(emailHref)}">Email</a>
+      <button class="idv2-btn" id="idv2SaveContact" type="button">Save Contact</button>
+    </div>
+  </div>
+</header>
+
+<div class="idv2-tick-clip" aria-hidden="true">
+  <div class="idv2-tick">
+    <div class="idv2-tick-track">
+      <div class="idv2-tick-group">Websites<span class="sep">/</span>Meta Ads<span class="sep">/</span>Metal NFC Cards<span class="sep">/</span>Brand Identity<span class="sep">/</span>Local SEO<span class="sep">/</span>WhatsApp Funnels<span class="sep">/</span></div>
+      <div class="idv2-tick-group">Websites<span class="sep">/</span>Meta Ads<span class="sep">/</span>Metal NFC Cards<span class="sep">/</span>Brand Identity<span class="sep">/</span>Local SEO<span class="sep">/</span>WhatsApp Funnels<span class="sep">/</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="idv2-blk is-dark idv2-nfc">
+  <div class="idv2-wrap">
+    <div class="idv2-lbl is-gold idv2-rv">Smart Networking</div>
+    <h2 class="idv2-h2 idv2-rv">Metal card.<br><b>Living profile.</b></h2>
+    <p class="idv2-nfc-desc idv2-rv">Tap on any NFC phone or scan a QR. Your profile opens instantly, ready to save and share.</p>
+    <div class="idv2-two idv2-rv">
+      <div><b>Physical card</b><span>Tap an NFC phone and your profile opens.</span></div>
+      <div><b>Digital link</b><span>Open via link or QR on any browser.</span></div>
+    </div>
+    <div class="idv2-card-stage" id="idv2CardStage">
+      <button type="button" class="idv2-card-btn idv2-rv" id="idv2CardBtn" aria-label="Flip Founders NFC card to reveal QR code" aria-pressed="false">
+        <div class="idv2-card-float">
+          <div class="idv2-card-tilt" id="idv2CardTilt">
+            <div class="idv2-card-flipper" id="idv2CardFlipper">
+              <div class="idv2-card-face is-front">
+                <img src="/assets/identity/nfc-front.png" alt="Ambros Studio NFC Card front" width="976" height="538">
+              </div>
+              <div class="idv2-card-face is-back">
+                <img src="/assets/identity/nfc-back.png" alt="Ambros Studio NFC Card back with QR code for https://ambrosstudio.com/c/identity" width="978" height="540">
+              </div>
+            </div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="idv2-services">
+  <div class="idv2-wrap">
+    <h2 class="idv2-h2 idv2-rv">We don’t just build websites. We build <b>digital prestige.</b></h2>
+    <div class="idv2-sv-list">
+      <a class="idv2-sv idv2-rv" href="https://ambrosstudio.com/services#webDesign" target="_blank" rel="noopener noreferrer">
+        <h3>Website Design &amp; Development</h3>
+        <p>Bespoke, ultra-fast sites that build authority and drive inquiries.</p>
+      </a>
+      <a class="idv2-sv idv2-rv" href="https://ambrosstudio.com/services#leadGen" target="_blank" rel="noopener noreferrer">
+        <h3>Meta Ads</h3>
+        <p>Instagram &amp; Facebook campaigns that bring local buyers to you.</p>
+      </a>
+      <a class="idv2-sv idv2-rv" href="https://ambrosstudio.com/services#digitalCards" target="_blank" rel="noopener noreferrer">
+        <h3>Digital &amp; Metal NFC Cards</h3>
+        <p>Engraved steel cards with a live profile, shared in one tap.</p>
+      </a>
+      <a class="idv2-sv idv2-rv" href="https://ambrosstudio.com/services" target="_blank" rel="noopener noreferrer">
+        <h3>Brand Identity &amp; Local SEO</h3>
+        <p>Distinct visual systems and stronger Google Maps visibility.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="idv2-proc">
+  <div class="idv2-wrap">
+    <div class="idv2-lbl idv2-rv">The Process</div>
+    <h2 class="idv2-h2 idv2-rv">Four phases to<br><b>prestige</b></h2>
+    <div class="idv2-steps" id="idv2Steps">
+      <div class="idv2-track"><i id="idv2Fill"></i></div>
+      <div class="idv2-st"><div class="idv2-dot">1</div><div><h3>Discovery &amp; Strategy</h3><p>We study your business, clientele and the one action you want visitors to take.</p></div></div>
+      <div class="idv2-st"><div class="idv2-dot">2</div><div><h3>Bespoke Design</h3><p>Custom layouts, intentional typography. Zero generic templates.</p></div></div>
+      <div class="idv2-st"><div class="idv2-dot">3</div><div><h3>High-Performance Build</h3><p>Clean, responsive, fast code with WhatsApp integration.</p></div></div>
+      <div class="idv2-st"><div class="idv2-dot">4</div><div><h3>Launch &amp; Scale</h3><p>Domain setup, Meta campaigns and delivery of your NFC cards.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="idv2-blk is-dark idv2-cta">
+  <div class="idv2-wrap">
+    <div class="idv2-lbl is-gold idv2-rv">Let’s talk</div>
+    <h2 class="idv2-h2 idv2-rv">Let’s build<br><b>something<br>timeless.</b></h2>
+    <button type="button" class="idv2-cta-btn idv2-rv" data-idv2-open>Book a Demo</button>
+    <div class="idv2-info idv2-rv">
+      <a class="idv2-info-card" href="${escapeHtml(telHref)}"><span>Phone</span><b>${escapeHtml(phoneDisplay)}</b></a>
+      <a class="idv2-info-card" href="${escapeHtml(emailHref)}"><span>Email</span><b>${escapeHtml(emailVal)}</b></a>
+      <a class="idv2-info-card" href="${escapeHtml(websiteUrl)}" target="_blank" rel="noopener noreferrer"><span>Web</span><b>${escapeHtml(websiteLabel)}</b></a>
+      <div class="idv2-info-card"><span>Studio</span><b>${addressHtml}</b></div>
+    </div>
+    <div class="idv2-soc idv2-rv">
+      <a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="${escapeHtml(xUrl)}" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="${escapeHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+    <div class="idv2-foot">&copy; 2026 Ambros Studio &middot; Crafted with Purpose</div>
+  </div>
+</section>
+
+<nav class="idv2-dock" aria-label="Quick actions">
+  <a href="${escapeHtml(telHref)}">Call</a>
+  <button type="button" class="is-go" data-idv2-open>Book a Demo</button>
+  <button type="button" id="idv2ShareBtn">Share</button>
+</nav>
+
+<div class="idv2-ov" id="idv2Modal" aria-hidden="true">
+ <div class="idv2-sheet" role="dialog" aria-modal="true" aria-label="Book a demo">
+  <div class="idv2-grab"></div>
+  <div class="idv2-sh-top"><div class="idv2-bars"><i></i><i></i><i></i></div><button class="idv2-x" type="button" id="idv2Close" aria-label="Close">&#10005;</button></div>
+
+  <div class="idv2-stp" data-s="0">
+   <div class="kk">Step 1 of 3</div>
+   <h3>About you</h3>
+   <p class="sub">So we know who we’re speaking with.</p>
+   <div class="idv2-fld"><label for="idv2-name">Your name</label><input id="idv2-name" type="text" autocomplete="name" placeholder="e.g. Rahul Shah"><div class="idv2-msg">Please enter your name.</div></div>
+   <div class="idv2-fld"><label for="idv2-biz">Business name</label><input id="idv2-biz" type="text" autocomplete="organization" placeholder="e.g. Zaika Restaurant"><div class="idv2-msg">Please enter your business name.</div></div>
+   <div class="idv2-fld"><label for="idv2-cat">Business category</label><select id="idv2-cat"><option value="">Select a category</option><option>Restaurant &amp; Café</option><option>Salon &amp; Spa</option><option>Real Estate</option><option>Fitness &amp; Wellness</option><option>Clinic &amp; Healthcare</option><option>Retail &amp; E-commerce</option><option>Education &amp; Coaching</option><option>Professional Services</option><option>Other</option></select><div class="idv2-msg">Please select a category.</div></div>
+   <div class="idv2-nav2"><button class="idv2-btn is-grn" type="button" data-idv2-next="0">Continue &rarr;</button></div>
+  </div>
+
+  <div class="idv2-stp" data-s="1" hidden>
+   <div class="kk">Step 2 of 3</div>
+   <h3>Plan your demo</h3>
+   <p class="sub">Pick what you’d like to see and when.</p>
+   <div class="idv2-fld" data-k="service"><div class="q">Demo category</div><div class="idv2-chips"><button type="button" class="idv2-chip">Website</button><button type="button" class="idv2-chip">Meta Ads</button><button type="button" class="idv2-chip">NFC Cards</button><button type="button" class="idv2-chip">Branding &amp; SEO</button><button type="button" class="idv2-chip">Not sure yet</button></div><div class="idv2-msg">Please choose a category.</div></div>
+   <div class="idv2-fld"><label for="idv2-date">Preferred date</label><input id="idv2-date" type="date"><div class="idv2-msg">Please pick a date.</div></div>
+   <div class="idv2-fld" data-k="time"><div class="q">Preferred time</div><div class="idv2-chips"><button type="button" class="idv2-chip">10:00 AM</button><button type="button" class="idv2-chip">11:00 AM</button><button type="button" class="idv2-chip">12:00 PM</button><button type="button" class="idv2-chip">2:00 PM</button><button type="button" class="idv2-chip">3:00 PM</button><button type="button" class="idv2-chip">4:00 PM</button><button type="button" class="idv2-chip">5:00 PM</button><button type="button" class="idv2-chip">6:00 PM</button></div><div class="idv2-msg">Please choose a time.</div></div>
+   <div class="idv2-fld"><label for="idv2-note">Anything we should know? <small>(optional)</small></label><textarea id="idv2-note" placeholder="Goals, questions, current website link..."></textarea></div>
+   <div class="idv2-nav2"><button class="idv2-btn back" type="button" data-idv2-back>&larr; Back</button><button class="idv2-btn is-grn" type="button" data-idv2-next="1">Review &rarr;</button></div>
+  </div>
+
+  <div class="idv2-stp" data-s="2" hidden>
+   <div class="kk">Step 3 of 3</div>
+   <h3>Confirm &amp; send</h3>
+   <p class="sub">Check your details, then send the request to us on WhatsApp.</p>
+   <div class="idv2-sum" id="idv2Sum"></div>
+   <a class="idv2-btn is-grn" id="idv2Wa" href="#" target="_blank" rel="noopener noreferrer" style="width:100%;padding:17px">Send on WhatsApp &rarr;</a>
+   <div class="idv2-nav2" style="margin-top:10px"><button class="idv2-btn back" type="button" data-idv2-back style="flex:1">&larr; Edit details</button></div>
+   <span class="idv2-alt">Prefer email? <a id="idv2Mail" href="#">Send by email</a></span>
+  </div>
+ </div>
+</div>
+
+<div class="idv2-toast" id="idv2Toast" role="status" aria-live="polite">Link copied</div>
+<script id="__IDENTITY_VCF_CFG__" type="application/json">${JSON.stringify(vcardConfig).replace(/</g, "\\u003c")}</script>
+<script>
+(function(){
+  var NL = String.fromCharCode(10);
+  var CRLF = String.fromCharCode(13, 10);
+  var BS = String.fromCharCode(92);
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfgEl = document.getElementById('__IDENTITY_VCF_CFG__');
+  var cfg = cfgEl ? JSON.parse(cfgEl.textContent || '{}') : {};
+
+  var t = document.getElementById('idv2Toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { t.classList.remove('is-on'); }, 2000);
+  }
+
+  /* Save Contact (.vcf 3.0 with Web Share File API + Blob fallback) */
+  function escVcf(s) {
+    return String(s || '').split(BS).join(BS + BS).split(';').join(BS + ';').split(',').join(BS + ',');
+  }
+  function buildVcf() {
+    var profileUrl = (typeof location !== 'undefined' && location.href && location.href.indexOf('http') === 0)
+      ? location.href
+      : (cfg.profileUrl || 'https://ambrosstudio.com/c/identity');
+    var lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'FN:' + escVcf(cfg.fn || 'Ambros Studio'),
+      'ORG:' + escVcf(cfg.org || 'Ambros Studio'),
+      'TEL;TYPE=WORK,VOICE:' + (cfg.tel || '+919157778915'),
+      'EMAIL;TYPE=WORK,INTERNET:' + (cfg.email || 'ambrosstudioltd@gmail.com'),
+      'URL:' + (cfg.website || 'https://ambrosstudio.com'),
+      'URL;TYPE=PROFILE:' + profileUrl,
+      'X-SOCIALPROFILE;TYPE=instagram:' + (cfg.instagram || 'https://www.instagram.com/ambros.studio'),
+      'ADR;TYPE=WORK:;;' + escVcf(cfg.address || 'VIP Gallaria, Althan, Surat, Gujarat 395017') + ';;;;',
+      'NOTE:' + escVcf(cfg.note || 'Crafted with Purpose'),
+      'END:VCARD'
+    ];
+    return lines.join(CRLF);
+  }
+  function downloadVcfBlob(vcfText) {
+    var blob = new Blob([vcfText], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Ambros-Studio.vcf';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 500);
+    showToast('Saved Ambros-Studio.vcf');
+  }
+  var saveBtn = document.getElementById('idv2SaveContact');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', function() {
+      var vcfText = buildVcf();
+      try {
+        if (typeof File !== 'undefined' && navigator.canShare && navigator.share) {
+          var vcfFile = new File([vcfText], 'Ambros-Studio.vcf', { type: 'text/vcard' });
+          if (navigator.canShare({ files: [vcfFile] })) {
+            navigator.share({ files: [vcfFile], title: 'Ambros Studio' }).catch(function(err) {
+              if (!err || err.name !== 'AbortError') downloadVcfBlob(vcfText);
+            });
+            return;
+          }
+        }
+      } catch (e) {}
+      downloadVcfBlob(vcfText);
+    });
+  }
+
+  /* Bottom Dock Share button */
+  var shareBtn = document.getElementById('idv2ShareBtn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function() {
+      var shareUrl = (typeof location !== 'undefined' && location.href) ? location.href : 'https://ambrosstudio.com/c/identity';
+      if (navigator.share) {
+        navigator.share({ title: 'Ambros Studio — Crafted with Purpose', text: 'Built to stand out online.', url: shareUrl }).catch(function() {});
+        return;
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function() { showToast('Link copied'); }, function() { showToast('Copy from the address bar'); });
+          return;
+        }
+      } catch (e) {}
+      showToast('Copy from the address bar');
+    });
+  }
+
+  /* 3D NFC Flip Card (Tap to Flip + Pointer Tilt) */
+  var cardStage = document.getElementById('idv2CardStage');
+  var cardBtn = document.getElementById('idv2CardBtn');
+  var cardTilt = document.getElementById('idv2CardTilt');
+  var cardFlipper = document.getElementById('idv2CardFlipper');
+  var isFlipped = false;
+  if (cardBtn && cardFlipper) {
+    cardBtn.addEventListener('click', function() {
+      isFlipped = !isFlipped;
+      cardFlipper.classList.toggle('is-card-flipped', isFlipped);
+      cardBtn.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+      cardBtn.setAttribute('aria-label', isFlipped ? 'Flip Founders NFC card back to front side' : 'Flip Founders NFC card to reveal QR code');
+    });
+  }
+  if (cardStage && cardTilt && !reduceMotion) {
+    cardStage.addEventListener('pointermove', function(e) {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      var rect = cardStage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var px = ((e.clientX - rect.left) / rect.width) - 0.5;
+      var py = ((e.clientY - rect.top) / rect.height) - 0.5;
+      var rotY = (px * 16).toFixed(2);
+      var rotX = (-py * 12).toFixed(2);
+      cardTilt.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+    });
+    cardStage.addEventListener('pointerleave', function() {
+      cardTilt.style.transform = '';
+    });
+  }
+
+  /* Scroll Reveal & Timeline Progress */
+  var rvEls = document.querySelectorAll('.idv2-rv');
+  var stEls = document.querySelectorAll('.idv2-st');
+  function revealVisible(list) {
+    for (var i = 0; i < list.length; i++) {
+      var rect = list[i].getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) list[i].classList.add('is-in');
+    }
+  }
+  if (reduceMotion) {
+    for (var i = 0; i < rvEls.length; i++) rvEls[i].classList.add('is-in');
+    for (var j = 0; j < stEls.length; j++) stEls[j].classList.add('is-in');
+  } else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+    rvEls.forEach(function(el) { io.observe(el); });
+    var stepIo = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          stepIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    stEls.forEach(function(el) { stepIo.observe(el); });
+    revealVisible(rvEls);
+    revealVisible(stEls);
+  } else {
+    for (var k = 0; k < rvEls.length; k++) rvEls[k].classList.add('is-in');
+    for (var l = 0; l < stEls.length; l++) stEls[l].classList.add('is-in');
+  }
+
+  var stepsWrap = document.getElementById('idv2Steps');
+  var fillEl = document.getElementById('idv2Fill');
+  function updateTimeline() {
+    if (!stepsWrap || !fillEl) return;
+    var r = stepsWrap.getBoundingClientRect();
+    var p = (window.innerHeight * 0.68 - r.top) / Math.max(1, r.height - 40);
+    p = Math.max(0, Math.min(1, p));
+    fillEl.style.height = (p * 100).toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', updateTimeline, { passive: true });
+  updateTimeline();
+
+  /* 3-Step Book a Demo Flow */
+  var m = document.getElementById('idv2Modal');
+  if (!m) return;
+  var sh = m.querySelector('.idv2-sheet');
+  var stp = [].slice.call(m.querySelectorAll('.idv2-stp'));
+  var bars = m.querySelectorAll('.idv2-bars i');
+  var cur = 0;
+  var V = { service: '', time: '' };
+  function byId(id) { return document.getElementById(id); }
+
+  var dt = new Date();
+  dt.setMinutes(dt.getMinutes() - dt.getTimezoneOffset());
+  var dtField = byId('idv2-date');
+  if (dtField) dtField.min = dt.toISOString().slice(0, 10);
+
+  function go(n) {
+    cur = n;
+    stp.forEach(function(sEl, i) { sEl.hidden = i !== n; });
+    bars.forEach(function(b, i) { b.className = i <= n ? 'on' : ''; });
+    if (sh) sh.scrollTop = 0;
+  }
+  function openM() {
+    m.classList.add('is-open');
+    m.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    go(0);
+    setTimeout(function() {
+      try { var nm = byId('idv2-name'); if (nm) nm.focus({ preventScroll: true }); } catch (e) {}
+    }, 300);
+  }
+  function closeM() {
+    m.classList.remove('is-open');
+    m.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-idv2-open]').forEach(function(b) { b.addEventListener('click', openM); });
+  var closeBtn = byId('idv2Close');
+  if (closeBtn) closeBtn.addEventListener('click', closeM);
+  m.addEventListener('click', function(e) { if (e.target === m) closeM(); });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && m.classList.contains('is-open')) closeM(); });
+
+  m.querySelectorAll('.idv2-fld input, .idv2-fld select, .idv2-fld textarea').forEach(function(el) {
+    ['input', 'change'].forEach(function(ev) {
+      el.addEventListener(ev, function() {
+        var fld = el.closest('.idv2-fld');
+        if (fld) fld.classList.remove('err');
+      });
+    });
+  });
+
+  m.querySelectorAll('.idv2-fld[data-k] .idv2-chip').forEach(function(c) {
+    c.addEventListener('click', function() {
+      var f = c.closest('.idv2-fld');
+      if (!f) return;
+      f.querySelectorAll('.idv2-chip').forEach(function(x) { x.classList.remove('on'); });
+      c.classList.add('on');
+      V[f.getAttribute('data-k')] = c.textContent;
+      f.classList.remove('err');
+    });
+  });
+
+  function bad(el) { if (el) el.classList.add('err'); return false; }
+  function chkTxt(id) {
+    var e = byId(id);
+    return (e && e.value.trim()) ? true : bad(e ? e.closest('.idv2-fld') : null);
+  }
+  function chkK(k) { return V[k] ? true : bad(m.querySelector('.idv2-fld[data-k="' + k + '"]')); }
+  function pretty(v) {
+    var p = v.split('-');
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function escHtmlStr(str) {
+    return String(str || '').replace(/[&<>]/g, function(ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]; });
+  }
+
+  m.querySelectorAll('[data-idv2-back]').forEach(function(b) {
+    b.addEventListener('click', function() { go(Math.max(0, cur - 1)); });
+  });
+  var next0 = m.querySelector('[data-idv2-next="0"]');
+  if (next0) {
+    next0.addEventListener('click', function() {
+      var a = chkTxt('idv2-name'), b = chkTxt('idv2-biz'), c = chkTxt('idv2-cat');
+      if (a && b && c) go(1);
+    });
+  }
+  var next1 = m.querySelector('[data-idv2-next="1"]');
+  if (next1) {
+    next1.addEventListener('click', function() {
+      var a = chkK('service'), b = chkTxt('idv2-date'), c = chkK('time');
+      if (!(a && b && c)) return;
+      var d = {
+        n: byId('idv2-name').value.trim(),
+        b: byId('idv2-biz').value.trim(),
+        c: byId('idv2-cat').value,
+        s: V.service,
+        d: pretty(byId('idv2-date').value),
+        t: V.time,
+        x: byId('idv2-note').value.trim()
+      };
+      var rows = [['Name', d.n], ['Business', d.b], ['Business category', d.c], ['Demo for', d.s], ['Preferred date', d.d], ['Preferred time', d.t]];
+      if (d.x) rows.push(['Notes', d.x]);
+      byId('idv2Sum').innerHTML = rows.map(function(r) {
+        return '<div><span>' + r[0] + '</span><b>' + escHtmlStr(r[1]) + '</b></div>';
+      }).join('');
+      var msg = 'Hi Ambros Studio! I would like to book a demo.' + NL + NL +
+        'Name: ' + d.n + NL +
+        'Business: ' + d.b + NL +
+        'Business category: ' + d.c + NL +
+        'Demo for: ' + d.s + NL +
+        'Preferred date: ' + d.d + NL +
+        'Preferred time: ' + d.t +
+        (d.x ? NL + 'Notes: ' + d.x : '');
+      var waNum = cfg.waPhone || '919157778915';
+      var mailAddr = cfg.email || 'ambrosstudioltd@gmail.com';
+      byId('idv2Wa').href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg);
+      byId('idv2Mail').href = 'mailto:' + mailAddr + '?subject=' + encodeURIComponent('Demo request - ' + d.b) + '&body=' + encodeURIComponent(msg);
+      go(2);
+    });
+  }
+})();
+</script>
+  `;
+}
+
+function renderIdentityFlagshipHtml(card: ResolvedCustomerCard, options: { isPreview?: boolean } = {}): string {
+  const name = escapeHtml(card.fullName || "Identity");
+  const desc = escapeHtml(hasText(card.description) ? card.description!.trim() : "Websites, Meta ads and digital identities for brands that want to be remembered.");
+
+  return `<!DOCTYPE html>
+<html lang="en" class="theme-identity-v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${name} — Crafted with Purpose</title>
+<meta name="description" content="${desc}">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<script id="__INITIAL_CARD_DATA__">
+  window.__INITIAL_CARD__ = ${JSON.stringify(card).replace(/</g, "\\u003c")};
+</script>
+</head>
+<body class="theme-identity-v2">
+  <main class="idv2-shell" id="cardViewport">
+    ${renderIdentityFlagshipBody(card, options)}
+  </main>
+</body>
+</html>`;
+}
+
 export function renderCompleteAmbrosFlagshipHtml(card: ResolvedCustomerCard, options: { isPreview?: boolean } = {}): string {
+  if (typeof (card.profileSlug || (card as any).profile_slug) === "string" && (card.profileSlug || (card as any).profile_slug).trim().toLowerCase() === "identity") {
+    return renderIdentityFlagshipHtml(card, options);
+  }
   const name = escapeHtml(card.fullName || "Ambros Studio");
   const desc = escapeHtml(card.description || "Websites, Meta ads and digital identities for brands that want to be remembered.");
 
