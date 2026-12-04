@@ -1,23 +1,27 @@
 import type { Metadata } from 'next';
-import { Sora, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ScrollObserver from '@/components/ScrollObserver';
 import { Analytics } from '@vercel/analytics/next';
 
-const sora = Sora({
-  subsets: ['latin'],
+const sora = localFont({
+  src: './fonts/sora-latin.woff2',
   display: 'swap',
   variable: '--font-sora',
-  weight: ['400', '500', '600', '700', '800'],
+  weight: '400 800',
+  style: 'normal',
+  fallback: ['-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
 });
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
   display: 'swap',
   variable: '--font-inter',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: '300 700',
+  style: 'normal',
+  fallback: ['-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
