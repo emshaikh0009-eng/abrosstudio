@@ -704,6 +704,38 @@
         text: '#0a0a0a',
         style: 'wf-ambros-flagship'
       }
+    },
+
+    'mira-auto-garage': {
+      id: 'mira-auto-garage',
+      name: 'Mira Auto Garage',
+      category: 'industry',
+      categoryLabel: 'Industry Specials',
+      badge: 'Design 21',
+      description: 'Atul Shakti vehicle service & spare parts digital profile with WhatsApp enquiry sheet, Hindi/English repair menu, and quick actions.',
+      theme: {
+        baseMode: 'dark',
+        primaryColor: '#f58220',
+        backgroundColor: '#071633',
+        textColor: '#f3f6ff',
+        accentColor: '#17a257',
+        fontFamily: 'Barlow Condensed',
+        fontUrl: 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Hind:wght@400;500;600&display=swap'
+      },
+      layoutType: 'industry-special',
+      supportedSections: ['hero-animated', 'stats-strip', 'action-grid', 'service-tiles', 'spare-parts-list', 'repairs-list', 'promises-strip', 'location-card', 'contact-list', 'enquiry-modal', 'floating-bar', 'toast-notification'],
+      ctaStyle: {
+        primaryText: 'Call Now',
+        primaryStyle: 'rounded-pill-orange',
+        secondaryText: 'WhatsApp',
+        secondaryStyle: 'rounded-pill-green'
+      },
+      wireframe: {
+        bg: '#071633',
+        accent: '#f58220',
+        text: '#f3f6ff',
+        style: 'wf-mira-auto-garage'
+      }
     }
   };
 
@@ -722,6 +754,7 @@
     }
 
     if (clean === 'mahadev' || clean === 'mahadev-spa' || clean === 'mahadevspa' || clean === 'mahadev-spa-centre' || clean.includes('mahadev')) return CARD_DESIGNS['mahadev-spa'];
+    if (clean === 'mira' || clean === 'mira-auto' || clean === 'mira-auto-garage' || clean === 'miraautogarage' || clean === 'design-21' || clean.includes('mira-auto')) return CARD_DESIGNS['mira-auto-garage'];
     if (clean === 'ambros-flagship' || clean === 'ambros-crafted' || clean === 'ambros-purpose' || clean === 'flagship' || clean === 'crafted-with-purpose') return CARD_DESIGNS['ambros-flagship'];
     if (clean === 'interior' || clean === 'interior-luxury' || clean === 'maison-aurelle' || clean === 'maisonaurelle') return CARD_DESIGNS['interior-luxury'];
     if (clean === 'raftcon' || clean === 'raftcon-luxury' || clean === 'raftcon-construction') return CARD_DESIGNS['raftcon-luxury'];
@@ -1729,6 +1762,38 @@
           fontFamily: "Sora"
         }
       }
+    },
+
+    'mira-auto-garage': {
+      fullName: "Mira Auto Garage",
+      designation: "Atul Shakti Dealer Line · Since 2008",
+      company: "Mira Auto Garage",
+      description: "Service and spare parts for Atul vehicles in Ahmedabad.",
+      phone: "+91 79848 22750",
+      whatsapp: "917984822750",
+      email: "",
+      website: "https://ambrosstudio.com/c/mira-auto-garage",
+      address: "Bombay Hotel Maniyar (next to petrol pump), Narol, Ahmedabad, Gujarat",
+      socialInstagram: "https://www.instagram.com/mira.auto.garage01",
+      socialLinkedIn: "",
+      cardDesign: "mira-auto-garage",
+      profileSlug: "mira-auto-garage",
+      avatarUrl: "/assets/mira/logo.webp",
+      is_active: true,
+      customSettings: {
+        appearance: {
+          primaryColor: "#f58220",
+          backgroundColor: "#071633",
+          textColor: "#f3f6ff",
+          fontFamily: ""
+        },
+        links: [
+          { id: "link_alt_phone", type: "phone", label: "Alternative Phone", value: "+91 82007 19347", enabled: true, order: 0 }
+        ],
+        altPhone: "+91 82007 19347",
+        instagramHandle: "@mira.auto.garage01",
+        heroBgUrl: "/assets/mira/hero-bg.jpg"
+      }
     }
   };
 
@@ -1737,6 +1802,7 @@
   var AUTHORITATIVE_SPICE_ROUTE_CUSTOMER = CANONICAL_DEMO_PROFILES['spice-route'];
   var AUTHORITATIVE_INTERIOR_CUSTOMER = CANONICAL_DEMO_PROFILES['interior-luxury'];
   var AUTHORITATIVE_MAHADEV_CUSTOMER = CANONICAL_DEMO_PROFILES['mahadev-spa'];
+  var AUTHORITATIVE_MIRA_CUSTOMER = CANONICAL_DEMO_PROFILES['mira-auto-garage'];
 
   function getDemoProfile(rawNameOrId) {
     var design = resolveCardDesign(rawNameOrId);
@@ -1757,6 +1823,7 @@
     AUTHORITATIVE_SPICE_ROUTE_CUSTOMER: AUTHORITATIVE_SPICE_ROUTE_CUSTOMER,
     AUTHORITATIVE_INTERIOR_CUSTOMER: AUTHORITATIVE_INTERIOR_CUSTOMER,
     AUTHORITATIVE_MAHADEV_CUSTOMER: AUTHORITATIVE_MAHADEV_CUSTOMER,
+    AUTHORITATIVE_MIRA_CUSTOMER: AUTHORITATIVE_MIRA_CUSTOMER,
     CANONICAL_DEMO_PROFILES: CANONICAL_DEMO_PROFILES,
     getDemoProfile: getDemoProfile
   };

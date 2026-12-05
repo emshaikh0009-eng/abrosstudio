@@ -1,5 +1,5 @@
 import { createAnonymousClient } from "@/utils/supabase/server";
-import { resolveCardDesign, AUTHORITATIVE_AMBROS_CUSTOMER, AUTHORITATIVE_INTERIOR_CUSTOMER, AUTHORITATIVE_MAHADEV_CUSTOMER } from "@/utils/card-designs";
+import { resolveCardDesign, AUTHORITATIVE_AMBROS_CUSTOMER, AUTHORITATIVE_INTERIOR_CUSTOMER, AUTHORITATIVE_MAHADEV_CUSTOMER, AUTHORITATIVE_MIRA_CUSTOMER } from "@/utils/card-designs";
 import { NextResponse } from "next/server";
 
 export async function GET(
@@ -67,6 +67,15 @@ export async function GET(
           },
         });
       }
+      if (sanitizedSlug === "mira-auto-garage" || sanitizedSlug === "miraautogarage" || sanitizedSlug === "mira-auto" || sanitizedSlug === "mira") {
+        return NextResponse.json({
+          success: true,
+          card: {
+            ...AUTHORITATIVE_MIRA_CUSTOMER,
+            cardDesign: resolveCardDesign(AUTHORITATIVE_MIRA_CUSTOMER.cardDesign).id,
+          },
+        });
+      }
       return NextResponse.json(
         { error: "Failed to retrieve digital business card." },
         { status: 500 }
@@ -102,6 +111,15 @@ export async function GET(
           },
         });
       }
+      if (sanitizedSlug === "mira-auto-garage" || sanitizedSlug === "miraautogarage" || sanitizedSlug === "mira-auto" || sanitizedSlug === "mira") {
+        return NextResponse.json({
+          success: true,
+          card: {
+            ...AUTHORITATIVE_MIRA_CUSTOMER,
+            cardDesign: resolveCardDesign(AUTHORITATIVE_MIRA_CUSTOMER.cardDesign).id,
+          },
+        });
+      }
       return NextResponse.json(
         { error: "Card not found or currently unavailable." },
         { status: 404 }
@@ -113,6 +131,7 @@ export async function GET(
 
     return NextResponse.json({
       success: true,
+      source: "database",
       card: {
         fullName: card.full_name,
         designation: card.designation || "",
@@ -133,6 +152,7 @@ export async function GET(
     }, {
       headers: {
         "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
+        "X-Ambros-Source": "database",
       },
     });
   } catch (err: any) {

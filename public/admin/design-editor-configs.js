@@ -1282,6 +1282,24 @@
         social: { instagram: true, linkedin: true }
       },
       sections: []
+    },
+
+    'mira-auto-garage': {
+      id: 'mira-auto-garage',
+      name: 'Mira Auto Garage',
+      category: 'industry',
+      badge: 'Design 21',
+      headline: 'Atul Shakti vehicle service & spare parts digital profile with WhatsApp enquiry sheet, Hindi/English repair menu, and quick actions.',
+      coreFields: {
+        fullName: { show: true, label: 'Garage name', placeholder: 'e.g. Mira Auto Garage', required: true },
+        designation: { show: true, label: 'Dealer / tagline badge', placeholder: 'e.g. Atul Shakti Dealer Line · Since 2008' },
+        company: { show: true, label: 'Business name', placeholder: 'e.g. Mira Auto Garage' },
+        description: { show: true, label: 'Summary line', placeholder: 'Service and spare parts for Atul vehicles in Ahmedabad.' },
+        avatar: { show: true, label: 'Logo badge image', help: 'Circular badge image (e.g. /assets/mira/logo.webp).' },
+        contacts: { phone: true, whatsapp: true, email: false, website: true, address: true },
+        social: { instagram: true, linkedin: false }
+      },
+      sections: []
     }
   };
 
@@ -1303,6 +1321,7 @@
 
     // Common aliases
     if (clean.includes('mahadev')) return CONFIGS['mahadev-spa'];
+    if (clean.includes('mira') || clean.includes('design 21') || clean.includes('design-21')) return CONFIGS['mira-auto-garage'];
     if (clean.includes('flagship') || clean.includes('purpose') || clean.includes('crafted')) return CONFIGS['ambros-flagship'];
     if (clean.includes('interior') || clean.includes('maison')) return CONFIGS['interior-luxury'];
     if (clean.includes('raftcon')) return CONFIGS['raftcon-luxury'];

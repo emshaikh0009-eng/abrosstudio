@@ -158,6 +158,13 @@
       }
 
       var viewport = document.getElementById('cardViewport');
+      if (renderer && typeof renderer.renderCompleteCardHtml === 'function' && (design.id === 'mira-auto-garage' || design.id === 'mahadev-spa' || design.id === 'ambros-flagship')) {
+        var fullDoc = renderer.renderCompleteCardHtml(baseRecord, { isPreview: false });
+        document.open();
+        document.write(fullDoc);
+        document.close();
+        return;
+      }
       if (viewport && renderer) {
         viewport.innerHTML = renderer.renderCardBody(baseRecord, design);
         if (typeof attachCardActions === 'function') {

@@ -1,5 +1,5 @@
 import { createAnonymousClient } from "@/utils/supabase/server";
-import { resolveCardDesign, AUTHORITATIVE_AMBROS_CUSTOMER, AUTHORITATIVE_RAFTCON_CUSTOMER, AUTHORITATIVE_ATG_CUSTOMER, AUTHORITATIVE_SPICE_ROUTE_CUSTOMER, AUTHORITATIVE_INTERIOR_CUSTOMER, AUTHORITATIVE_MAHADEV_CUSTOMER, getDemoProfile } from "@/utils/card-designs";
+import { resolveCardDesign, AUTHORITATIVE_AMBROS_CUSTOMER, AUTHORITATIVE_RAFTCON_CUSTOMER, AUTHORITATIVE_ATG_CUSTOMER, AUTHORITATIVE_SPICE_ROUTE_CUSTOMER, AUTHORITATIVE_INTERIOR_CUSTOMER, AUTHORITATIVE_MAHADEV_CUSTOMER, AUTHORITATIVE_MIRA_CUSTOMER, getDemoProfile } from "@/utils/card-designs";
 import { renderCardHtml, ResolvedCustomerCard } from "@/utils/card-renderer";
 import { getCachedProfileHtml, setCachedProfileHtml } from "@/utils/card-cache";
 
@@ -202,6 +202,15 @@ export async function GET(
           data = fallbackRes.data;
           error = null;
         }
+      } else if (sanitizedSlug === "mira-auto-garage" || sanitizedSlug === "miraautogarage" || sanitizedSlug === "mira-auto" || sanitizedSlug === "mira") {
+        const altSlug = sanitizedSlug === "mira-auto-garage" ? "miraautogarage" : "mira-auto-garage";
+        const fallbackRes = await supabase.rpc("get_public_card", {
+          p_slug: altSlug,
+        });
+        if (fallbackRes.data && fallbackRes.data.length > 0) {
+          data = fallbackRes.data;
+          error = null;
+        }
       }
     }
 
@@ -324,6 +333,27 @@ export async function GET(
           },
         });
       }
+
+      if (sanitizedSlug === "mira-auto-garage" || sanitizedSlug === "miraautogarage" || sanitizedSlug === "mira-auto" || sanitizedSlug === "mira") {
+        const activeDesignId = designParam
+          ? resolveCardDesign(designParam).id
+          : "mira-auto-garage";
+        const html = renderCardHtml({
+          ...AUTHORITATIVE_MIRA_CUSTOMER,
+          cardDesign: activeDesignId,
+          profileSlug: sanitizedSlug,
+        });
+        setCachedProfileHtml(sanitizedSlug, designParam, html, activeDesignId);
+        return new Response(html, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": PUBLIC_PROFILE_CACHE_CONTROL,
+            "X-Ambros-Cache": "MISS",
+            "X-Ambros-Source": "fallback",
+          },
+        });
+      }
       return new Response(
         renderUnavailableHtml("Card Unavailable", "This digital business card is currently inactive or does not exist."),
         {
@@ -368,6 +398,7 @@ export async function GET(
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": PUBLIC_PROFILE_CACHE_CONTROL,
         "X-Ambros-Cache": "MISS",
+        "X-Ambros-Source": "database",
       },
     });
   } catch (err: any) {

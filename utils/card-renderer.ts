@@ -3114,8 +3114,8 @@ body.theme-identity-v2 {
   color: #ffffff;
 }
 .idv2-nfc {
-  clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%);
-  padding: 84px 0 68px;
+  margin-top: -2px;
+  padding: 86px 0 68px;
 }
 .idv2-nfc-desc {
   color: #a8a8a4;
@@ -5240,10 +5240,229 @@ export function renderCardBody(card: ResolvedCustomerCard, design: CardDesignDef
   return html;
 }
 
+export function renderCompleteMiraAutoGarageHtml(card: ResolvedCustomerCard, options: { isPreview?: boolean } = {}): string {
+  const isPreview = Boolean(options.isPreview);
+  const custom = (card.customSettings && typeof card.customSettings === "object") ? card.customSettings as Record<string, any> : {};
+  const name = (card.fullName || "Mira Auto Garage").trim();
+  const taglineLine = (card.designation || "Atul Shakti Dealer Line · Since 2008").trim();
+  const description = (card.description || "Service and spare parts for Atul vehicles in Ahmedabad.").trim();
+  const primaryPhoneRaw = (card.phone || "+91 79848 22750").trim();
+  const primaryPhoneHrefDigits = cleanPhone(primaryPhoneRaw) || "+917984822750";
+  const primaryTelHref = primaryPhoneHrefDigits.startsWith("tel:") ? primaryPhoneHrefDigits : `tel:${primaryPhoneHrefDigits}`;
+  const displayPhone1 = primaryPhoneRaw === "+91 79848 22750" || primaryPhoneRaw === "+917984822750"
+    ? "79848 22750"
+    : primaryPhoneRaw.replace(/^\+91\s*/, "");
+
+  const extraPhoneLink = Array.isArray(custom.links)
+    ? custom.links.find((l: any) => l && l.enabled !== false && l.type === "phone" && l.value && cleanPhone(l.value) !== primaryPhoneHrefDigits)
+    : null;
+  const altPhoneRaw = String(custom.altPhone || (extraPhoneLink && extraPhoneLink.value) || "+91 82007 19347").trim();
+  const altPhoneHrefDigits = cleanPhone(altPhoneRaw) || "+918200719347";
+  const altTelHref = altPhoneHrefDigits.startsWith("tel:") ? altPhoneHrefDigits : `tel:${altPhoneHrefDigits}`;
+  const displayPhone2 = altPhoneRaw === "+91 82007 19347" || altPhoneRaw === "+918200719347"
+    ? "82007 19347"
+    : altPhoneRaw.replace(/^\+91\s*/, "");
+
+  const waDigits = cleanDigits(card.whatsapp) || "917984822750";
+  const igUrl = formatLinkDestination("instagram", card.socialInstagram) || "https://www.instagram.com/mira.auto.garage01";
+  const igSlugMatch = igUrl.match(/instagram\.com\/([^/?#]+)/i);
+  const derivedIgHandle = igSlugMatch ? "@" + igSlugMatch[1].replace(/^@/, "") : "@mira.auto.garage01";
+  const igHandle = String(custom.instagramHandle || derivedIgHandle).trim();
+  const logoUrl = (card.avatarUrl && !card.avatarUrl.includes("ambros")) ? card.avatarUrl.trim() : "/assets/mira/logo.webp";
+  const heroBgUrl = String(custom.heroBgUrl || "/assets/mira/hero-bg.jpg").trim();
+  const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Bombay+Hotel+Maniyar+Narol+Ahmedabad";
+  const waGreetingHref = `https://wa.me/${encodeURIComponent(waDigits)}?text=Hello%20Mira%20Auto%20Garage%2C%20mujhe%20puchna%20hai.`;
+  const waDirectHref = `https://wa.me/${encodeURIComponent(waDigits)}`;
+
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#0c2149">
+<title>${escapeHtml(name)} — Atul Shakti Service &amp; Spare Parts, Ahmedabad</title>
+<meta name="description" content="${escapeHtml(description)}">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<script id="__INITIAL_CARD_DATA__">
+  window.__INITIAL_CARD__ = ${JSON.stringify(card).replace(/</g, "\\u003c")};
+</script>
+<style>
+:root{--bg:#071633;--cd:rgba(255,255,255,.075);--ln:rgba(130,170,250,.32);--tx:#f3f6ff;--mu:#c5d1ef;--or:#f58220;--gr:#17a257;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Hind,system-ui,sans-serif;overflow-x:hidden;max-width:100%;padding-bottom:104px}
+a{color:inherit;text-decoration:none}.w{max-width:560px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;margin:0;line-height:1.05;font-weight:700}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{position:relative;text-align:center;padding:34px 0 14px;background:linear-gradient(180deg,rgba(7,22,51,.3) 0,rgba(7,22,51,.72) 55%,#071633 100%),url(${escapeHtml(heroBgUrl)}) 90% 20%/cover no-repeat}
+.lg{width:122px;height:122px;margin:0 auto 14px;border-radius:50%;padding:3px;background:linear-gradient(140deg,#ffa23f,#e8680c);box-shadow:0 10px 36px -6px rgba(0,0,0,.8)}
+.lg img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+h1{font-size:clamp(36px,10.8vw,52px);text-transform:uppercase;letter-spacing:.015em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.sn{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 0;font-size:11px;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;color:#e8eeff}
+.sn:before,.sn:after{content:"";width:16px;height:2px;background:var(--or);flex:none}
+@media(max-width:359px){.sn{font-size:9.5px;letter-spacing:.06em;gap:6px}.sn:before,.sn:after{width:10px}}
+.tg{margin:12px auto 0;max-width:23em;color:#e6ecfb;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.6)}.hi{margin:2px 0 0;color:#fff;font-size:16px}
+.fi{opacity:1}
+.st{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;background:rgba(7,22,51,.55);backdrop-filter:blur(6px);border:1px solid var(--ln);border-radius:18px}
+.st div{padding:12px 4px;font-size:13px;color:#d8e2fb;line-height:1.2}.st div+div{border-left:1px solid var(--ln)}
+.st svg{color:#cfe0ff;margin-bottom:2px}.st strong{display:block;font:700 28px/1 'Barlow Condensed',sans-serif;color:#fff}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:15px;border:1px solid var(--ln);background:rgba(20,50,120,.55);color:var(--tx);font:600 16px Hind,system-ui,sans-serif;cursor:pointer;text-align:center;line-height:1.2;transition:transform .2s}
+.b:hover{transform:translateY(-2px)}
+.b.p{background:linear-gradient(180deg,#ff9a2e,#e8680c);border-color:#ffb066;color:#fff;grid-column:1/-1;min-height:58px;font-size:19px}
+.b.g{background:linear-gradient(180deg,#1fb866,#118747);border-color:#3fd88a}
+.b small{font-weight:500;font-size:inherit}
+.sec{padding:38px 0 0}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h2{font-size:28px;color:#fff;position:relative;padding-bottom:9px;margin-bottom:14px}.hd h2{margin-bottom:0}h2:after{content:"";position:absolute;left:0;bottom:0;width:30px;height:3px;border-radius:3px;background:var(--or)}
+.va{font-size:14px;color:var(--mu);padding-bottom:6px}
+.sb{margin:0 0 16px;color:var(--mu);font-size:15px}
+.ti{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scroll-padding:0 18px;scrollbar-width:none}.ti::-webkit-scrollbar{display:none}
+.ti a{flex:none;width:92px;scroll-snap-align:start;background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:16px 4px 14px;text-align:center;font-size:13.5px;line-height:1.2;color:#e8eeff;transition:transform .2s,border-color .2s}
+.ti a:hover{transform:translateY(-3px);border-color:var(--or)}.ti svg{display:block;margin:0 auto 8px;width:28px;height:28px;color:#dbe7ff}.ti a.o svg{color:var(--or)}
+.rows{background:var(--cd);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.r{display:flex;align-items:center;gap:14px;padding:17px 18px;border-bottom:1px solid var(--ln);transition:background .2s}.r:last-child{border:0}.r:hover{background:rgba(255,255,255,.06)}
+.r h3{font-size:21px;color:#fff;margin-bottom:3px}.r em{display:block;font-style:normal;color:var(--mu);font-size:13.5px;line-height:1.4}
+.r .x{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--or)}
+.r b{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(245,130,32,.14);color:#ffb066;display:grid;place-items:center;font:700 15px 'Barlow Condensed',sans-serif}
+.r .d{flex:none;width:8px;height:8px;border-radius:50%;background:var(--or)}
+.stp{display:grid;gap:10px;counter-reset:n}
+.stp div{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px 16px 14px 62px;position:relative;font-weight:600;color:#fff}
+.stp div:before{counter-increment:n;content:counter(n);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 17px 'Barlow Condensed',sans-serif}
+.stp small{display:block;font-weight:400;color:var(--mu);font-size:13.5px;line-height:1.3}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);margin-top:0;background:var(--cd);border:1px solid var(--ln);border-radius:16px}
+.pr div{padding:14px 6px;text-align:center;font:700 16px/1.15 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.03em}.pr div+div{border-left:1px solid var(--ln)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:22px 20px}.card p{margin:0 0 6px;color:var(--mu);font-size:15px}.card .b{margin-top:18px;width:100%}
+.cr{display:flex;align-items:center;gap:12px;padding:17px 18px;border-bottom:1px solid var(--ln)}.cr:last-child{border:0}
+.cr span{display:block;margin-bottom:3px;font-size:12.5px;color:var(--mu);line-height:1.2}.cr strong{font-weight:600;color:#fff;font-size:16px}
+.cr .b{margin-left:auto;min-height:40px;padding:6px 16px;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px;color:#dbe6ff}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--ln);background:#0b1d45;color:#fff;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--or);outline:0}.bad{border-color:#ff6a6a}
+.rv{opacity:1}
+footer{text-align:center;color:#9fb0d9;font-size:13px;padding:44px 0 10px}
+footer button{background:none;border:0;color:#cfe0ff;font:600 14px Hind,system-ui,sans-serif;text-decoration:underline;cursor:pointer;margin-bottom:8px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:repeat(3,1fr);max-width:540px;margin:0 auto;padding:8px 6px;border-radius:24px;background:rgba(236,239,247,.96);backdrop-filter:blur(12px);box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
+.bar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;font:600 14px Hind,system-ui,sans-serif;color:#0c2149}.bar svg{width:26px;height:26px}
+.sht{position:fixed;inset:0;z-index:50;background:rgba(3,10,28,.7);display:none;align-items:flex-end;justify-content:center}.sht.open{display:flex}
+.sheet{background:#0d2050;border:1px solid var(--ln);width:min(520px,100%);border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto;overscroll-behavior:contain;animation:sl .3s ease-out}@keyframes sl{from{transform:translateY(40px);opacity:0}}
+@media(min-width:600px){.sht{align-items:center}.sheet{border-radius:24px}}
+.sheet h2{margin:0 0 8px}.xb{float:right;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#fff;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin:-8px -8px 0 0}.sh2{margin-top:12px}
+.toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,20px);background:#fff;color:#071633;padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:60;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fi,.js .rv{opacity:1;transform:none}}
+</style></head><body class="theme-mira-auto-garage">
+${isPreview ? `
+  <div style="background:#0f172a;color:#f8fafc;font-size:11.5px;font-weight:700;text-align:center;padding:8px 14px;border-bottom:1px solid #334155;position:sticky;top:0;z-index:1000;">
+    ADMIN PREVIEW &bull; Mira Auto Garage (${card.is_active !== false ? '<span style="color:#34d399;">Active</span>' : '<span style="color:#fbbf24;">Inactive</span>'})
+  </div>
+` : ""}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><path d="M16 2v2M8 2v2"/><path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/><circle cx="12" cy="11" r="3"/><rect x="3" y="4" width="18" height="18" rx="2"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="ppl" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="wr" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+<symbol id="eng" viewBox="0 0 24 24"><path d="M8 5h3M13 5h3M9.5 5v3M14.5 5v3"/><path d="M6 8h12a1 1 0 0 1 1 1v9H6z"/><path d="M6 11H4v4h2M19 12h2v3h-2M10 13v3M14 13v3"/></symbol>
+<symbol id="brk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 4.5v2.5M12 17v2.5M4.5 12H7M17 12h2.5M6.7 6.7l1.8 1.8M15.5 15.5l1.8 1.8M17.3 6.7l-1.8 1.8M8.5 15.5l-1.8 1.8"/></symbol>
+<symbol id="oil" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+</defs></svg>
+<header class="hero"><div class="w">
+<div class="lg fi"><img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(name)} logo"></div>
+<h1 class="fi" style="--d:1">${escapeHtml(name)}</h1>
+<p class="sn fi" style="--d:2">${escapeHtml(taglineLine)}</p>
+<p class="tg fi" style="--d:3">${escapeHtml(description)}</p>
+<p class="hi fi" style="--d:3">अतुल गाड़ी की पूरी सर्विस और स्पेयर पार्ट्स</p>
+<div class="st fi" style="--d:4"><div><svg class="i"><use href="#cal"/></svg><strong>18+</strong>Years</div><div><svg class="i"><use href="#ppl"/></svg><strong>7K+</strong>Instagram Followers</div><div><svg class="i"><use href="#wr"/></svg><strong>5</strong>Services</div></div>
+<div class="ac fi" style="--d:5">
+<a class="b p" href="${escapeHtml(primaryTelHref)}"><svg class="i"><use href="#phone"/></svg>Call Now <small>${escapeHtml(displayPhone1)}</small></a>
+<a class="b g" href="${escapeHtml(waGreetingHref)}" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#wa"/></svg>WhatsApp</a>
+<a class="b" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#pin"/></svg>Directions</a>
+<button class="b" id="sc" type="button" style="grid-column:1/-1"><svg class="i"><use href="#card"/></svg>Save Contact</button>
+</div></div></header>
+<main class="w" id="cardViewport">
+<section class="sec rv"><div class="hd"><h2>Our Services</h2><a class="va" href="#service">View All →</a></div>
+<div class="ti"><a href="#service"><svg class="i"><use href="#gear"/></svg>Servicing</a><a class="o" href="#parts"><svg class="i"><use href="#box"/></svg>Spare Parts</a><a href="#service"><svg class="i"><use href="#eng"/></svg>Engine Work</a><a href="#service"><svg class="i"><use href="#wr"/></svg>Mechanical Repair</a><a href="#service"><svg class="i"><use href="#brk"/></svg>Brake Service</a><a href="#service"><svg class="i"><use href="#oil"/></svg>Oil Change</a></div></section>
+<section id="parts" class="sec rv"><h2>What we sell</h2><p class="sb">Tap a part to ask about it on WhatsApp.</p>
+<div class="rows">
+<a class="r" href="#" data-q="Engines and engine parts"><span class="d"></span><div><h3>Engines &amp; engine parts</h3></div><span class="x">Ask ›</span></a>
+<a class="r" href="#" data-q="Gasket and service kits"><span class="d"></span><div><h3>Gasket &amp; service kits</h3></div><span class="x">Ask ›</span></a>
+<a class="r" href="#" data-q="Headlights and tail lamps"><span class="d"></span><div><h3>Headlights &amp; tail lamps</h3></div><span class="x">Ask ›</span></a>
+<a class="r" href="#" data-q="Meters and gauges"><span class="d"></span><div><h3>Meters &amp; gauges</h3></div><span class="x">Ask ›</span></a>
+<a class="r" href="#" data-q="Brake parts"><span class="d"></span><div><h3>Brake parts</h3></div><span class="x">Ask ›</span></a>
+<a class="r" href="#" data-q="Oil and filters"><span class="d"></span><div><h3>Oil &amp; filters</h3></div><span class="x">Ask ›</span></a>
+<a class="r" href="#" data-q="a different spare part"><span class="d"></span><div><h3>Other part?</h3><em>Send the part name or a photo</em></div><span class="x">Ask ›</span></a>
+</div></section>
+
+<section id="service" class="sec rv"><h2>What we repair</h2><p class="sb">Tap a service to message us.</p>
+<div class="rows">
+<a class="r" href="#" data-s="Servicing"><b>01</b><div><h3>Servicing</h3><em>सर्विसिंग</em></div><span class="x">Book ›</span></a>
+<a class="r" href="#" data-s="Engine repairing"><b>02</b><div><h3>Engine Repairing</h3><em>इंजन रिपेयरिंग</em></div><span class="x">Book ›</span></a>
+<a class="r" href="#" data-s="Mechanical repairing"><b>03</b><div><h3>Mechanical Repairing</h3><em>मैकेनिकल रिपेयरिंग</em></div><span class="x">Book ›</span></a>
+<a class="r" href="#" data-s="Brake service"><b>04</b><div><h3>Brake Service</h3><em>ब्रेक सर्विस</em></div><span class="x">Book ›</span></a>
+<a class="r" href="#" data-s="Oil change"><b>05</b><div><h3>Oil Change</h3><em>ऑयल चेंज</em></div><span class="x">Book ›</span></a>
+</div></section>
+
+<section class="sec rv"><div class="pr"><div>Best<br>Service</div><div>Original<br>Parts</div><div>Reliable<br>Work</div></div></section>
+
+<section class="sec rv"><h2>Where We Are</h2>
+<div class="card"><p style="color:#fff;font-size:19px;font-weight:600">Bombay Hotel, Maniyar</p><p style="color:#ffb066;font-weight:500">Next to the petrol pump</p><p>Narol, Ahmedabad</p>
+<a class="b p" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#pin"/></svg>Get Directions</a></div></section>
+<section class="sec rv"><h2>Get In Touch</h2>
+<div class="rows">
+<div class="cr"><div><span>Call</span><strong>${escapeHtml(displayPhone1)}</strong></div><a class="b" href="${escapeHtml(primaryTelHref)}">Call</a></div>
+<div class="cr"><div><span>Call</span><strong>${escapeHtml(displayPhone2)}</strong></div><a class="b" href="${escapeHtml(altTelHref)}">Call</a></div>
+<div class="cr"><div><span>WhatsApp</span><strong>${escapeHtml(displayPhone1)}</strong></div><a class="b g" href="${escapeHtml(waDirectHref)}" target="_blank" rel="noopener noreferrer">Chat</a></div>
+<div class="cr"><div><span>Instagram</span><strong>${escapeHtml(igHandle)}</strong></div><a class="b" href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">Follow</a></div>
+</div><button class="b" id="eq" type="button" style="width:100%;margin-top:12px">Send an enquiry</button></section>
+<footer><button id="sh" type="button">Share this profile</button><br>© ${escapeHtml(name)} · Digital profile by Ambros Studio</footer>
+</main>
+<nav class="bar" aria-label="Quick actions"><a href="${escapeHtml(primaryTelHref)}"><svg class="i"><use href="#phone"/></svg>Call</a><a href="${escapeHtml(waDirectHref)}" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#wa"/></svg>WhatsApp</a><a href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#pin"/></svg>Directions</a></nav>
+<div class="sht" id="md" role="dialog" aria-modal="true" aria-label="Send an enquiry"><div class="sheet"><button class="xb" id="cl" type="button" aria-label="Close">×</button>
+<h2>Send an enquiry</h2><p class="sb">We reply on WhatsApp.</p>
+<label for="nm">Your name</label><input id="nm" autocomplete="name">
+<label for="sv2">What do you need?</label><select id="sv2"><option value="">Select</option><option>Spare part</option><option>Servicing</option><option>Engine repairing</option><option>Mechanical repairing</option><option>Brake service</option><option>Oil change</option></select>
+<label for="ms">Part name, vehicle model or problem</label><textarea id="ms" rows="3"></textarea>
+<button class="b g sh2" id="sd" type="button" style="width:100%">Send on WhatsApp</button></div></div>
+<div class="toast" id="ts" role="status" aria-live="polite"></div>
+<script>
+document.documentElement.classList.add("js");
+var $=function(i){return document.getElementById(i)},N=${JSON.stringify(waDigits)};
+var nl=String.fromCharCode(10),crlf=String.fromCharCode(13,10);
+function toast(t){var e=$("ts");e.textContent=t;e.className="toast on";setTimeout(function(){e.className="toast"},2200)}
+function wa(t){window.open("https://wa.me/"+N+"?text="+encodeURIComponent(t),"_blank","noopener,noreferrer")}
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll(".rv").forEach(function(s){io.observe(s)});
+}
+document.querySelectorAll("[data-q]").forEach(function(a){a.onclick=function(e){e.preventDefault();wa("Hello Mira Auto Garage! I want to ask about: "+a.dataset.q+".")}});
+document.querySelectorAll("[data-s]").forEach(function(a){a.onclick=function(e){e.preventDefault();wa("Hello Mira Auto Garage! I want to book: "+a.dataset.s+".")}});
+var md=$("md"),eqBtn=$("eq");
+function openMd(){md.classList.add("open");var nm=$("nm");if(nm)nm.focus()}
+function closeMd(){md.classList.remove("open");if(eqBtn)eqBtn.focus()}
+eqBtn.onclick=openMd;$("cl").onclick=closeMd;
+md.onclick=function(e){if(e.target===md)closeMd()};document.addEventListener("keydown",function(e){if(e.key==="Escape"&&md.classList.contains("open"))closeMd()});
+$("sh").onclick=function(){if(navigator.share){navigator.share({title:${JSON.stringify(name)},url:location.href}).catch(function(){})}else{try{navigator.clipboard.writeText(location.href).then(function(){toast("Link copied")})}catch(e){toast("Copy the page link")}}};
+var VCF=["BEGIN:VCARD","VERSION:3.0","N:;"+${JSON.stringify(name)}+";;;","FN:"+${JSON.stringify(name)},"ORG:"+${JSON.stringify(name)},"X-ABShowAs:COMPANY","TEL;TYPE=WORK,VOICE:"+${JSON.stringify(primaryPhoneHrefDigits)},"TEL;TYPE=WORK,VOICE:"+${JSON.stringify(altPhoneHrefDigits)},"URL:"+${JSON.stringify(igUrl)},"ADR;TYPE=WORK:;;Bombay Hotel Maniyar (next to petrol pump);Narol Ahmedabad;Gujarat;;India","NOTE:Atul Shakti Dealer Line - Garage service and spare parts. Since 2008.","END:VCARD"].join(crlf);
+$("sc").onclick=async function(){var f=new File([VCF],"Mira-Auto-Garage.vcf",{type:"text/vcard"});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:${JSON.stringify(name)}});return}}catch(e){if(e&&e.name==="AbortError")return}
+var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download="Mira-Auto-Garage.vcf";document.body.appendChild(a);a.click();a.remove();toast("Check your downloads for the contact file")};
+$("sd").onclick=function(){var n=$("nm"),s=$("sv2"),bad=false;[n,s].forEach(function(e){var b=!e.value.trim();e.classList.toggle("bad",b);if(b)bad=true});if(bad){toast("Please fill name and what you need");return}
+wa("Hello Mira Auto Garage!"+nl+"Name: "+n.value.trim()+nl+"Need: "+s.value+($("ms").value.trim()?nl+"Details: "+$("ms").value.trim():""))};
+</script></body></html>`;
+}
+
 export function renderCardHtml(card: ResolvedCustomerCard, options: { isPreview?: boolean } = {}): string {
   const design = resolveCardDesign(card.cardDesign);
   if (design.id === "mahadev-spa") {
     return renderCompleteMahadevSpaHtml(card, options);
+  }
+  if (design.id === "mira-auto-garage") {
+    return renderCompleteMiraAutoGarageHtml(card, options);
   }
   if (design.id === "ambros-flagship") {
     return renderCompleteAmbrosFlagshipHtml(card, options);
