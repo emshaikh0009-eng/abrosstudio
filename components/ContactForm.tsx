@@ -31,7 +31,6 @@ export default function ContactForm() {
   return (
     <div className="contact-form-card">
       <div className="form-card-header">
-        <span className="kicker">Direct Inquiry</span>
         <h3>Start a Conversation</h3>
         <p className="form-subtext">
           Tell us about your business goals. We respond on WhatsApp within a few hours.
@@ -56,7 +55,7 @@ export default function ContactForm() {
           >
             &#10003;
           </div>
-          <h4 style={{ color: '#fff', fontSize: '1.25rem', marginBottom: '8px' }}>
+          <h4 style={{ color: 'inherit', fontSize: '1.25rem', marginBottom: '8px' }}>
             Inquiry Dispatched to WhatsApp!
           </h4>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginBottom: '22px' }}>

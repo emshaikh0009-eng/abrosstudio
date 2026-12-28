@@ -104,8 +104,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
+    <html suppressHydrationWarning lang="en" data-scroll-behavior="smooth" className={`${sora.variable} ${inter.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html:
+          "try{if(localStorage.getItem('ambros-theme')==='light')document.documentElement.dataset.theme='light'}catch{}"
+        }} />
         {/* Seamless redirect if Supabase password-recovery token lands on root or general pages */}
         <script
           dangerouslySetInnerHTML={{
@@ -133,7 +136,7 @@ export default function RootLayout({
       <body className="antialiased">
         <ScrollObserver />
         <Header />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <Analytics />
       </body>
