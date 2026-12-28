@@ -15,17 +15,24 @@ export default function HomePage() {
       </picture>
       <div className="wrap">
         <h1><span>Get found.</span> <span>Get chosen<em>.</em></span></h1>
-        <p>We build custom websites, run Meta ads and design digital business cards so local customers can find you and get in touch.</p>
+        <p>
+          <span className="heroDesktopCopy">We build custom websites, run Meta ads and design digital business cards so local customers can find you and get in touch.</span>
+          <span className="heroMobileCopy">Websites, Meta ads and digital business cards that help local customers find and contact you.</span>
+        </p>
         <div className="actions">
           <Link className="btn" href="/contact">Start a project ↗</Link>
           <a className="textLink" href="#services">Explore services ↓</a>
         </div>
       </div>
     </section>
-    <section className="paper"><div className="wrap intro">
-      <h2>Design, development and advertising under one roof.</h2>
+    <section className="studioIntro"><div className="wrap intro">
+      <h2>Design, development and <span>advertising under one roof.</span></h2>
       <div><p>We’re a multidisciplinary team in Surat. We help people discover your business, understand what you offer and reach you directly.</p>
       <Link className="textLink" href="/about">Meet the studio ↗</Link></div>
+      <img src="/assets/studio-workspace-967.webp"
+        srcSet="/assets/studio-workspace-640.webp 640w, /assets/studio-workspace-967.webp 967w"
+        sizes="(max-width: 800px) 100vw, 56vw" width={967} height={466}
+        loading="lazy" decoding="async" alt="Sunlit desk with a space-grey MacBook, black mug, notebooks and a plant"/>
     </div></section>
     <section id="services"><div className="wrap">
       <h2>What we do.</h2>
