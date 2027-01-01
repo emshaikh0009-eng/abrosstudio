@@ -26,6 +26,7 @@ const inter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ambrosstudio.com'),
+  verification: { google: 'TyxtCbrJSfzU1EE3dGpPeED82P2ZCMpB-YNWzqh2FCA' },
   title: {
     default: 'Ambros Studio | Premium Digital Studio & Web Design in Surat, Gujarat',
     template: '%s',
