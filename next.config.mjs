@@ -67,7 +67,25 @@ const nextConfig = {
     ];
   },
   async headers() {
+    // These templates also serve public slug links. Only target the
+    // design picker previews and the admin's explicit preview URLs.
+    const noIndex = [{ key: 'X-Robots-Tag', value: 'noindex' }];
     return [
+      {
+        source: '/cards/preview.html',
+        missing: [{ type: 'query', key: 'slug' }],
+        headers: noIndex,
+      },
+      {
+        source: '/cards/preview.html',
+        has: [{ type: 'query', key: 'slug' }, { type: 'query', key: 'id' }],
+        headers: noIndex,
+      },
+      {
+        source: '/cards/:design(design-1|design-2)/index.html',
+        has: [{ type: 'query', key: 'preview', value: 'true' }],
+        headers: noIndex,
+      },
       {
         source: '/assets/brochures/:path*',
         headers: [
