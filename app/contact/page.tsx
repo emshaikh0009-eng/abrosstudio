@@ -1,13 +1,13 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../seo';
 import ContactForm from '@/components/ContactForm';
 import { ContactDetails } from '@/components/Footer';
 import { demo } from '@/components/studio';
 
-export const metadata: Metadata = {
-  title: 'Contact Studio | Book a Demo | Ambros Studio Surat',
-  description:
-    'Get in touch with Ambros Studio in Surat, Gujarat. Discuss custom web design, Meta ad campaigns, or digital metal NFC business cards with our team.',
-};
+export const metadata = pageMetadata(
+  '/contact',
+  'Contact Ambros Studio in Surat | Book a Demo',
+  'Contact Ambros Studio in Surat, Gujarat, for website development, Meta Ads or NFC business cards. Call, WhatsApp or book a demo with our team.',
+);
 
 export default function Contact() {
   return <section className="enquiry"><div className="wrap">

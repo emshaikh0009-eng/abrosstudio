@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../seo';
 import { Principles, Callout } from '@/components/StudioSections';
 
-export const metadata: Metadata = {
-  title: 'About Our Team & Vision | Ambros Studio Surat',
-  description:
-    'Discover Ambros Studio in Surat, Gujarat. Learn about our multidisciplinary digital studio, commitment to craft, and dedicated team approach.',
-};
+export const metadata = pageMetadata(
+  '/about',
+  'About Ambros Studio | Digital Agency in Surat, Gujarat',
+  'Meet the Surat-based team behind Ambros Studio. Our designers, developers and advertising specialists work together on websites, Meta Ads and digital identities.',
+);
 
 export default function About() {
   return <>

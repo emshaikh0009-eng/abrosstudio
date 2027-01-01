@@ -1,31 +1,25 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from './seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ambrosstudio.com';
-  const currentDate = new Date();
-
   return [
     {
-      url: baseUrl,
-      lastModified: currentDate,
+      url: `${siteUrl}/`,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/services`,
-      lastModified: currentDate,
+      url: `${siteUrl}/services`,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: currentDate,
+      url: `${siteUrl}/about`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified: currentDate,
+      url: `${siteUrl}/contact`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },

@@ -2,6 +2,32 @@ import ServiceAccordion from '@/components/ServiceAccordion';
 import Link from 'next/link';
 import IdentityPreview from '@/components/IdentityPreview';
 import { Callout, Principles } from '@/components/StudioSections';
+import { logoUrl, pageMetadata, siteUrl } from './seo';
+
+export const metadata = pageMetadata(
+  '/',
+  'Web Design & Website Development in Surat | Ambros Studio',
+  'Ambros Studio is a Surat-based digital agency offering custom website design, development, Meta Ads and NFC business cards. Discuss your project with our team.',
+);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': siteUrl + '/#organization',
+  name: 'Ambros Studio',
+  url: siteUrl + '/',
+  logo: logoUrl,
+  telephone: '+919157778915',
+  email: 'ambrosstudioltd@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'VIP Gallaria, Althan',
+    addressLocality: 'Surat',
+    addressRegion: 'Gujarat',
+    postalCode: '395017',
+    addressCountry: 'IN',
+  },
+};
 
 export default function HomePage() {
   return <>
@@ -45,5 +71,9 @@ export default function HomePage() {
       <a className="textLink" href="/services#digitalCards">Discover digital cards ↗</a>
     </div></section>
     <Principles/><Callout/>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }}
+    />
   </>;
 }

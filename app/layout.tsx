@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import { siteUrl } from './seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ScrollObserver from '@/components/ScrollObserver';
@@ -25,14 +26,9 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ambrosstudio.com'),
+  metadataBase: new URL(siteUrl),
   verification: { google: 'TyxtCbrJSfzU1EE3dGpPeED82P2ZCMpB-YNWzqh2FCA' },
-  title: {
-    default: 'Ambros Studio | Premium Digital Studio & Web Design in Surat, Gujarat',
-    template: '%s',
-  },
-  description:
-    'Ambros Studio is a premier digital studio based in Surat, Gujarat. We build custom high-converting websites, ROI-driven Meta ads, and luxury metal NFC business cards for ambitious brands.',
+  title: 'Ambros Studio',
   keywords: [
     'Ambros Studio',
     'Ambros Studio Surat',
@@ -53,37 +49,10 @@ export const metadata: Metadata = {
   authors: [{ name: 'Ambros Studio Team', url: 'https://wa.me/919157778915' }],
   creator: 'Ambros Studio',
   publisher: 'Ambros Studio',
-  alternates: {
-    canonical: '/',
-  },
   icons: {
     icon: '/assets/ambros-logo.png',
     shortcut: '/assets/ambros-logo.png',
     apple: '/assets/ambros-logo.png',
-  },
-  openGraph: {
-    title: 'Ambros Studio | Premium Digital Studio & Web Design in Surat, Gujarat',
-    description:
-      'Ambros Studio is a premier digital studio based in Surat, Gujarat. We build custom high-converting websites, ROI-driven Meta ads, and luxury metal NFC business cards.',
-    url: 'https://ambrosstudio.com',
-    siteName: 'Ambros Studio',
-    locale: 'en_IN',
-    type: 'website',
-    images: [
-      {
-        url: '/assets/ambros-logo.png',
-        width: 1024,
-        height: 341,
-        alt: 'Ambros Studio - Crafted with Purpose',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ambros Studio | Premium Digital Studio in Surat, Gujarat',
-    description:
-      'Boutique digital studio in Surat, Gujarat. Custom high-converting websites, Meta ads, and luxury metal NFC cards.',
-    images: ['/assets/ambros-logo.png'],
   },
   robots: {
     index: true,

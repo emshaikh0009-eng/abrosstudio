@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '../seo';
 import Link from 'next/link';
 import { services, Callout } from '@/components/StudioSections';
 import IdentityPreview from '@/components/IdentityPreview';
 
-export const metadata: Metadata = {
-  title: 'Services | Custom Websites, Meta Ads & Metal NFC Cards | Ambros Studio',
-  description: 'Explore Ambros Studio’s core capabilities: custom high-performance websites, targeted Meta ad campaigns, and luxury metal NFC business cards in Surat, Gujarat.',
-};
+export const metadata = pageMetadata(
+  '/services',
+  'Web Design, Meta Ads & NFC Cards in Surat | Ambros Studio',
+  'Explore website development, Meta advertising and NFC digital business card services from Ambros Studio in Surat, Gujarat. Find the right service for your business.',
+);
 
 // Local responsive images from Pexels and Unsplash
 const photos = [
