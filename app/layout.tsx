@@ -50,9 +50,14 @@ export const metadata: Metadata = {
   creator: 'Ambros Studio',
   publisher: 'Ambros Studio',
   icons: {
-    icon: '/assets/ambros-logo.png',
-    shortcut: '/assets/ambros-logo.png',
-    apple: '/assets/ambros-logo.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      ...[48, 96, 192, 512].map(size => ({
+        url: `/favicon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png',
+      })),
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/favicon-192.png',
   },
   robots: {
     index: true,
