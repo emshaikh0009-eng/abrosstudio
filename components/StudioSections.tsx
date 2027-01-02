@@ -2,9 +2,11 @@ import Link from 'next/link';
 
 export const services = [
   { id: 'webDesign', name: 'Website design & development',
+    detailPath: '/services/website-design-development',
     intro: 'We build custom websites around the way your customers browse, compare and get in touch.',
     features: ['Responsive layouts designed for mobile first', 'WhatsApp enquiries with prefilled messages', 'Local SEO and structured data', 'Lightweight pages tuned for fast loading'] },
   { id: 'leadGen', name: 'Meta advertising',
+    detailPath: '/services/meta-ads-management',
     intro: 'Reach local customers on Instagram and Facebook and bring them straight into a WhatsApp conversation.',
     features: ['Audience targeting by neighbourhood, PIN code and demographics', 'Campaign artwork and video reels', 'Click-to-WhatsApp ads', 'A/B testing of creative ideas and audiences'] },
   { id: 'digitalCards', name: 'Digital business cards',

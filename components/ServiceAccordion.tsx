@@ -8,7 +8,7 @@ export default function ServiceAccordion() {
 
   return (
     <div className="service-list">
-      {services.map(({ id, name, intro }, index) => {
+      {services.map(({ id, name, intro, detailPath }, index) => {
         const open = active === id;
         return (
           <article key={id} className={open ? 'service is-open' : 'service'}>
@@ -24,7 +24,9 @@ export default function ServiceAccordion() {
             <div className="service-body" role="region" aria-labelledby={'trigger-' + id} id={'panel-' + id} inert={!open}>
               <div className="service-content">
                 <p>{intro}</p>
-                <a className="textLink" href={'/services#' + id}>Explore service ↗</a>
+                <a className="textLink" href={detailPath ?? '/services#' + id}>
+                  {id === 'leadGen' ? 'Explore Meta Ads' : detailPath ? 'Explore website design' : 'Explore service'} ↗
+                </a>
               </div>
             </div>
           </article>
