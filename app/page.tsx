@@ -1,4 +1,5 @@
 import ServiceAccordion from '@/components/ServiceAccordion';
+import ClientStrip from '@/components/ClientStrip';
 import Link from 'next/link';
 import IdentityPreview from '@/components/IdentityPreview';
 import { Callout, Principles } from '@/components/StudioSections';
@@ -51,6 +52,7 @@ export default function HomePage() {
         </div>
       </div>
     </section>
+    <ClientStrip />
     <section className="studioIntro"><div className="wrap intro">
       <h2>Design, development and <span>advertising under one roof.</span></h2>
       <div><p>We’re a multidisciplinary team in Surat. We help people discover your business, understand what you offer and reach you directly.</p>

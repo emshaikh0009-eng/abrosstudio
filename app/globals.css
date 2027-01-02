@@ -310,7 +310,10 @@ html[data-theme=light] { --surface:#faf8f2; --secondary:#f3efe6 }
 .bar nav a:hover::before { opacity:.8 }
 .booking svg { transition:transform .3s }
 .booking:hover svg { transform:rotate(45deg) }
-.hero { position:relative; isolation:isolate; display:grid; align-items:center; min-height:clamp(610px,calc(100svh - 87px),950px); padding:clamp(70px,7vw,122px) 0; overflow:hidden }
+:root { --client-row:clamp(100px,8vw,126px) }
+@media(max-width:700px) { :root { --client-row:84px } }
+/* Reserve the header, one logo row and the strip's two 1px borders. */
+.hero { position:relative; isolation:isolate; display:grid; align-items:center; min-height:min(950px,calc(100svh - 89px - var(--client-row))); padding:clamp(24px,calc(25svh - 12vw),7vw) 0; overflow:hidden }
 .heroPhoto { position:absolute; z-index:-1; inset:0 0 0 38%; mask-image:linear-gradient(to right,transparent,black 54%) }
 .heroPhoto img { display:block; height:100%; width:100%; object-fit:cover; object-position:57% 55%; filter:grayscale(.76) sepia(.33) brightness(.78) contrast(1.14) }
 .heroPhoto:after { content:''; position:absolute; inset:0; background:linear-gradient(110deg,#0d0d0c99,transparent 78%) }
@@ -403,8 +406,8 @@ footer { background:var(--secondary) }
   dialog .booking { padding-left:24px; gap:22px }
   .hero {
     background:var(--ink); color:white; padding:0;
-    min-height:calc(100vh - 73px); min-height:calc(100svh - 73px);
-    grid-template-rows:minmax(140px,1fr) auto; align-items:stretch;
+    min-height:calc(100vh - 75px - var(--client-row)); min-height:calc(100svh - 75px - var(--client-row));
+    grid-template-rows:minmax(clamp(96px,calc(100svh - 460px),140px),1fr) auto; align-items:stretch;
   }
   .heroPhoto { grid-row:1 / 2; inset:0 0 -100px; mask-image:none; overflow:hidden }
   .hero .heroPhoto img { object-position:66% 50%; filter:grayscale(.65) sepia(.26) brightness(.9); animation:none }

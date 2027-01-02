@@ -1,0 +1,39 @@
+.strip {
+  --height:var(--client-row);
+  color:var(--paper);
+  overflow:hidden;
+  background:var(--surface);
+  border-block:1px solid var(--rule);
+}
+.track { display:flex; width:max-content; animation:travel 54s linear infinite }
+.sequence { display:flex; width:max(100vw,1080px) }
+.slot { flex:1; min-width:0; height:var(--height); position:relative; display:grid; place-items:center }
+:global([data-theme=light]) .strip { color:var(--ink) }
+.slot::before { content:''; position:absolute; left:0; height:30%; width:1px; background:var(--rule); opacity:.55 }
+.slot span {
+  width:76%;
+  background:currentColor;
+  opacity:.61;
+  -webkit-mask:center / contain no-repeat;
+  mask:center / contain no-repeat;
+}
+.amir { height:calc(var(--height)*.45) }
+.raftcon,.atg { height:calc(var(--height)*.68) }
+.shrisha { height:calc(var(--height)*.64) }
+.elan { height:calc(var(--height)*.44) }
+.namah { height:calc(var(--height)*.54) }
+
+@keyframes travel { to { transform:translateX(-50%) } }
+@media(max-width:700px) {
+  .sequence { width:max(780px,200vw) }
+  .track { animation-duration:42s }
+}
+@media(prefers-reduced-motion:reduce) {
+  .track { animation:none; width:100% }
+  .sequence { width:100%; flex-wrap:wrap }
+  .slot { flex:0 0 calc(100% / 6) }
+  .sequence[aria-hidden=true] { display:none }
+}
+@media(prefers-reduced-motion:reduce) and (max-width:900px) {
+  .slot { flex-basis:calc(100% / 3) }
+}
